@@ -109,3 +109,20 @@ VALUES
 (2, 'Develop Registration', 'Implement registration functionality.', 'To Do', 'Medium', '2027-01-25'),
 (3, 'Create Database Schema', 'Design database tables and relationships.', 'Completed', 'High', '2026-12-10'),
 (4, 'Prepare Marketing Report', 'Collect marketing analytics requirements.', 'To Do', 'Low', '2027-01-20');
+
+CREATE TABLE IF NOT EXISTS project_comments (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    project_id INT NOT NULL,
+    admin_id INT NOT NULL,
+    comment TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE CASCADE,
+    FOREIGN KEY (admin_id) REFERENCES admins(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS admin_settings (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    admin_id INT NOT NULL UNIQUE,
+    theme ENUM('light','dark') DEFAULT 'light',
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+   
