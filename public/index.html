@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | ProjectFlow</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/advanced.css">
+
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <i class="bi bi-kanban-fill"></i>
+            <span>ProjectFlow</span>
+        </div>
+
+        <div class="sidebar-label">MENU</div>
+
+        <nav><a href="/dashboard" class="nav-link active"><i class="bi bi-grid"></i> Dashboard</a><a href="/projects.html" class="nav-link "><i class="bi bi-folder"></i> Projects</a><a href="/tasks.html" class="nav-link "><i class="bi bi-check2-square"></i> Tasks</a><a href="/kanban.html" class="nav-link "><i class="bi bi-kanban"></i> Kanban Board</a><a href="/calendar.html" class="nav-link "><i class="bi bi-calendar3"></i> Calendar</a><a href="/team.html" class="nav-link "><i class="bi bi-people"></i> Team</a><a href="/reports.html" class="nav-link "><i class="bi bi-bar-chart"></i> Reports</a><a href="/search.html" class="nav-link "><i class="bi bi-search"></i> Search</a><a href="/notifications.html" class="nav-link "><i class="bi bi-bell"></i> Notifications</a><a href="/settings.html" class="nav-link "><i class="bi bi-gear"></i> Settings</a><a href="/project-details.html" class="nav-link"><i class="bi bi-chat-square-text"></i> Discussions</a></nav>
+
+        <div class="sidebar-bottom">
+            <button id="themeToggle" class="nav-link"><i class="bi bi-moon"></i> Dark mode</button>
+            <button class="nav-link logoutBtn">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Dashboard</h2>
+                <p>Welcome back, <strong id="adminName">Admin</strong>!</p>
+            </div>
+
+            <div class="topbar-profile">
+                <div class="avatar">A</div>
+                <span id="profileAdminName">Admin</span>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Overview</h1>
+                    <p>Here's what's happening with your projects.</p>
+                </div>
+                <a href="/projects.html" class="btn btn-primary">
+                    <i class="bi bi-plus-lg"></i> New Project
+                </a>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="bi bi-folder2-open"></i>
+                    </div>
+                    <p>Total Projects</p>
+                    <h2 id="totalProjects">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+                    <p>Completed Projects</p>
+                    <h2 id="completedProjects">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="bi bi-list-task"></i>
+                    </div>
+                    <p>Total Tasks</p>
+                    <h2 id="totalTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="bi bi-clock-history"></i>
+                    </div>
+                    <p>Pending Tasks</p>
+                    <h2 id="pendingTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon cyan">
+                        <i class="bi bi-people"></i>
+                    </div>
+                    <p>Team Members</p>
+                    <h2 id="teamMembers">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple"><i class="bi bi-graph-up"></i></div>
+                    <p>Task Completion Rate</p>
+                    <h2 id="completionRate">0%</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange"><i class="bi bi-hourglass-split"></i></div>
+                    <p>Active Projects</p>
+                    <h2 id="activeProjects">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon red">
+                        <i class="bi bi-exclamation-circle"></i>
+                    </div>
+                    <p>Overdue Tasks</p>
+                    <h2 id="overdueTasks">0</h2>
+                </div>
+
+            </div>
+
+            <div class="charts-grid">
+
+                <div class="content-card">
+                    <div class="card-heading">
+                        <h3>Project Status</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="projectChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-heading">
+                        <h3>Task Overview</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="taskChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="content-card table-card">
+                <div class="card-heading">
+                    <h3>Recent Projects</h3>
+                    <a href="/projects.html">View All</a>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Project</th>
+                                <th>Status</th>
+                                <th>Progress</th>
+                                <th>Deadline</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentProjects"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="content-card activity-card">
+                <div class="card-heading">
+                    <h3>Recent Activities</h3>
+                </div>
+                <div id="activityList"></div>
+            </div>
+
+        </section>
+    </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>
